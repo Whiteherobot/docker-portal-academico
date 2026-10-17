@@ -8,7 +8,7 @@ fallas=0
 tmp=$(mktemp -d)
 printf '%%PDF-1.4 prueba del portal' > "$tmp/apuntes.pdf"
 
-id=$(curl -s -F titulo="Apuntes de prueba" -F subido_por="CI" -F categoria_id=1 \
+id=$(curl -s -F titulo="Apuntes de prueba" -F subido_por="Prueba de CI" -F categoria_id=1 \
   -F "archivo=@$tmp/apuntes.pdf;type=application/pdf" "$base/api/recursos" | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
 [[ -n "$id" ]] && echo "ok     subió el recurso $id" || { echo "FALLA  no se pudo subir"; exit 1; }
 
