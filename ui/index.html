@@ -1,10 +1,50 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Portal Académico</title>
-</head>
-<body>
-  <h1>Portal Académico</h1>
-  <p>Arquitectura distribuida</p>
-</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portal Académico</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Portal Académico</h1>
+      <p>Apuntes, exámenes y guías compartidos por los estudiantes.</p>
+    </header>
+
+    <div class="columnas">
+      <form id="subir" class="panel">
+        <h2>Compartir un recurso</h2>
+        <label>Título <input name="titulo" required minlength="3" maxlength="120" /></label>
+        <label>Categoría <select name="categoria_id" id="categoria-form" required></select></label>
+        <label>Tu nombre <input name="subido_por" required minlength="3" maxlength="80" /></label>
+        <label>Archivo <input name="archivo" type="file" required accept=".pdf,.png,.jpg,.jpeg,.txt,.zip,.docx,.pptx" /></label>
+        <small>PDF, imagen, texto, ZIP, Word o PowerPoint, hasta 10 MB.</small>
+        <p id="mensaje" role="status"></p>
+        <button>Subir</button>
+      </form>
+
+      <section class="panel">
+        <div class="filtros">
+          <input type="search" id="buscar" placeholder="Buscar por título" aria-label="Buscar" />
+          <select id="categoria-filtro" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Título</th><th>Categoría</th><th>Subido por</th><th>Tamaño</th><th></th></tr>
+          </thead>
+          <tbody id="recursos"></tbody>
+        </table>
+        <p id="vacio" class="suave" hidden>No hay recursos con ese filtro.</p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Réplicas de la API</h2>
+      <p class="suave">Cada petición pasa por el balanceador; aquí se ve qué réplica atendió las últimas.</p>
+      <ul id="replicas" class="replicas"></ul>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
 </html>
