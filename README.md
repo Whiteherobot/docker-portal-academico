@@ -70,3 +70,7 @@ pruebas y CI. El repo se llamaba `PracticaVirtualizacion`.
 - Jordy Romero ([@JordyRomeroa](https://github.com/JordyRomeroa))
 
 Licencia MIT.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
